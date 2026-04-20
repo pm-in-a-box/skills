@@ -32,6 +32,13 @@ metadata:
    - **Warm** — asked a qualifying question (parking, pets, sq ft) but no tour ask
    - **Cold** — generic "is it still available" with no further signal
    - **Unqualified** — doesn't match listing (wrong number of bedrooms, outside budget, pets/no-pet mismatch)
+
+   For quick heuristic ranking on a larger batch, `run_skill_script` with
+   `script: scripts/score_leads.py` — pipe a JSON array of `{id, body}`
+   objects on stdin and it will return each lead annotated with a numeric
+   `score` and a `bucket` (ready | warm | cold | unqualified), sorted by
+   score descending. Use as a first pass; a human still reads the top of
+   the list before sending.
 3. **Determine the right next action** per category:
    - Ready → draft a tour-scheduling reply (use `tour_scheduling_assistant` skill via activate_skill, or do it inline — include 2–3 proposed times)
    - Warm → draft a qualifying reply that answers their question AND invites a tour
